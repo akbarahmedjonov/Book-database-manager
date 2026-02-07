@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 40px 20px;
+      }
+
+      /* Glassmorphism Card Style */
+      .box {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 24px;
+        padding: 40px;
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto 30px;
+        box-shadow: 
+          0 20px 40px rgba(0, 0, 0, 0.1),
+          0 0 0 1px rgba(255, 255, 255, 0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .box:hover {
+        transform: translateY(-5px);
+        box-shadow: 
+          0 30px 60px rgba(0, 0, 0, 0.15),
+          0 0 0 1px rgba(255, 255, 255, 0.3);
+      }
+
+      .container {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 24px;
+        padding: 40px;
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+        box-shadow: 
+          0 20px 40px rgba(0, 0, 0, 0.1),
+          0 0 0 1px rgba(255, 255, 255, 0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .container:hover {
+        transform: translateY(-5px);
+        box-shadow: 
+          0 30px 60px rgba(0, 0, 0, 0.15),
+          0 0 0 1px rgba(255, 255, 255, 0.3);
+      }
+
+      /* Form Styles */
+      .group {
+        margin-bottom: 24px;
+        text-align: left;
+      }
+
+      .group label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        color: #4a5568;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .group input {
+        width: 100%;
+        padding: 14px 18px;
+        font-size: 16px;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        background: #f7fafc;
+        transition: all 0.3s ease;
+        font-family: "Inter", sans-serif;
+      }
+
+      .group input:focus {
+        outline: none;
+        border-color: #667eea;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      }
+
+      .group input:hover {
+        border-color: #cbd5e0;
+      }
+
+      /* Button Styles */
+      .group button {
+        width: 100%;
+        padding: 16px 32px;
+        font-size: 16px;
+        font-weight: 600;
+        color: white;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-top: 10px;
+      }
+
+      .group button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+      }
+
+      .group button:active {
+        transform: translateY(0);
+      }
+
+      /* Table Container */
+      .table-wrapper {
+        overflow-x: auto;
+        border-radius: 16px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Table Styles */
+      #tbl {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 14px;
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+
+      /* Table Header */
+      #tbl thead {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+
+      #tbl th {
+        color: white;
+        padding: 20px 16px;
+        font-weight: 600;
+        text-align: left;
+        text-transform: uppercase;
+        font-size: 12px;
+        letter-spacing: 1px;
+        border: none;
+        white-space: nowrap;
+      }
+
+      #tbl th:first-child {
+        border-radius: 16px 0 0 0;
+        width: 60px;
+        text-align: center;
+      }
+
+      #tbl th:last-child {
+        border-radius: 0 16px 0 0;
+        width: 120px;
+        text-align: center;
+      }
+
+      /* Table Body */
+      #tbl td {
+        padding: 18px 16px;
+        border-bottom: 1px solid #edf2f7;
+        color: #2d3748;
+        font-weight: 500;
+        transition: all 0.2s ease;
+      }
+
+      #tbl tbody tr {
+        transition: all 0.2s ease;
+      }
+
+      #tbl tbody tr:hover {
+        background: linear-gradient(90deg, #f7fafc 0%, #edf2f7 100%);
+        transform: scale(1.01);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        z-index: 10;
+        position: relative;
+      }
+
+      #tbl tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      #tbl tbody tr:last-child td:first-child {
+        border-radius: 0 0 0 16px;
+      }
+
+      #tbl tbody tr:last-child td:last-child {
+        border-radius: 0 0 16px 0;
+      }
+
+      /* ID Column */
+      #tbl td:first-child {
+        text-align: center;
+        font-weight: 700;
+        color: #667eea;
+        font-size: 16px;
+        width: 60px;
+      }
+
+      /* Price Column Styling */
+      #tbl td:nth-child(3) {
+        font-weight: 700;
+        color: #48bb78;
+        font-size: 15px;
+      }
+
+      #tbl td:nth-child(3)::before {
+        content: "so'm ";
+        font-size: 12px;
+        color: #a0aec0;
+        font-weight: 500;
+      }
+
+      /* Action Buttons */
+      .action-btn {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin: 0 4px;
+      }
+
+      .btn-edit {
+        background: #ebf8ff;
+        color: #3182ce;
+        border: 1px solid #bee3f8;
+      }
+
+      .btn-edit:hover {
+        background: #3182ce;
+        color: white;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(49, 130, 206, 0.3);
+      }
+
+      .btn-delete {
+        background: #fff5f5;
+        color: #e53e3e;
+        border: 1px solid #fed7d7;
+      }
+
+      .btn-delete:hover {
+        background: #e53e3e;
+        color: white;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(229, 62, 62, 0.3);
+      }
+
+      /* Empty State */
+      .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #a0aec0;
+      }
+
+      .empty-state-icon {
+        font-size: 48px;
+        margin-bottom: 16px;
+        opacity: 0.5;
+      }
+
+      /* Table Title */
+      .table-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: #2d3748;
+        margin-bottom: 24px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .table-title::before {
+        content: "📚";
+        font-size: 28px;
+      }
+
+      .table-subtitle {
+        font-size: 14px;
+        color: #718096;
+        margin-bottom: 20px;
+        margin-top: -16px;
+      }
+
+      /* Status Badge */
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .badge-success {
+        background: #c6f6d5;
+        color: #22543d;
+      }
+
+      .badge-success::before {
+        content: "●";
+        margin-right: 6px;
+        font-size: 8px;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        body {
+          padding: 20px 15px;
+        }
+        
+        .box, .container {
+          padding: 24px;
+          border-radius: 20px;
+        }
+
+        #tbl {
+          font-size: 13px;
+        }
+
+        #tbl th, #tbl td {
+          padding: 14px 12px;
+        }
+
+        .action-btn {
+          padding: 6px 12px;
+          font-size: 11px;
+          margin: 2px;
+        }
+
+        .table-title {
+          font-size: 20px;
+        }
+      }
+
+      /* Scrollbar Styling */
+      .table-wrapper::-webkit-scrollbar {
+        height: 8px;
+      }
+
+      .table-wrapper::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 4px;
+      }
+
+      .table-wrapper::-webkit-scrollbar-thumb {
+        background: #cbd5e0;
+        border-radius: 4px;
+      }
+
+      .table-wrapper::-webkit-scrollbar-thumb:hover {
+        background: #a0aec0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="box">
+      <input type="hidden" id="index" />
+
+      <div class="group">
+        <label>Kitob nomi</label>
+        <input type="text" id="title" placeholder="Masalan: JavaScript darslari" />
+      </div>
+
+      <div class="group">
+        <label>Kitob narxi</label>
+        <input type="number" id="price" placeholder="Masalan: 50000" />
+      </div>
+
+      <div class="group">
+        <label>Kitob muallifi</label>
+        <input type="text" id="author" placeholder="Masalan: Temur" />
+      </div>
+
+      <div class="group">
+        <label>Ishlab chiqilgan joyi</label>
+        <input type="text" id="publish" placeholder="Masalan: Jizzax" />
+      </div>
+
+      <div class="group">
+        <button onclick="addBook()">Kitob qo'shish</button>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="table-title">Kitoblar ro'yxati</div>
+      <div class="table-subtitle">Barcha kitoblarni boshqarish va nazorat qilish</div>
+      
+      <div class="table-wrapper">
+        <table id="tbl" cellspacing="0" border="0">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      var Books = [["Javascript", 1000, "Temur", "Jizzax"]];
+
+      function BindBooks() {
+        const thead = document.querySelector("#tbl thead");
+        const tbody = document.querySelector("#tbl tbody");
+        
+        // Header
+        thead.innerHTML = `
+          <tr>
+            <th>ID</th>
+            <th>Kitob nomi</th>
+            <th>Narxi</th>
+            <th>Muallif</th>
+            <th>Ishlab chiqarilgan</th>
+            <th>Amallar</th>
+          </tr>
+        `;
+
+        // Body
+        if (Books.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="6">
+                <div class="empty-state">
+                  <div class="empty-state-icon">📭</div>
+                  <div>Hozircha kitoblar yo'q</div>
+                </div>
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tbody.innerHTML = Books.map(function (book, i) {
+          return `
+            <tr>
+              <td>#${i + 1}</td>
+              <td>
+                <strong>${book[0]}</strong>
+                <div style="font-size: 12px; color: #a0aec0; margin-top: 4px; font-weight: 400;">
+                  <span class="badge badge-success">Mavjud</span>
+                </div>
+              </td>
+              <td>${book[1].toLocaleString()}</td>
+              <td>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <div style="width: 28px; height: 28px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; font-weight: 700;">
+                    ${book[2].charAt(0).toUpperCase()}
+                  </div>
+                  <span>${book[2]}</span>
+                </div>
+              </td>
+              <td>${book[3]}</td>
+              <td>
+                <button class="action-btn btn-edit" onclick="editBook(${i})">Tahrirlash</button>
+                <button class="action-btn btn-delete" onclick="deleteBook(${i})">O'chirish</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function addBook() {
+        var title = document.getElementById("title").value;
+        var price = document.getElementById("price").value;
+        var author = document.getElementById("author").value;
+        var publish = document.getElementById("publish").value;
+
+        if (!title || !price || !author || !publish) {
+          alert("Iltimos, barcha maydonlarni to'ldiring!");
+          return;
+        }
+
+        Books.push([title, parseInt(price), author, publish]);
+        BindBooks();
+
+        document.getElementById("title").value = "";
+        document.getElementById("price").value = "";
+        document.getElementById("author").value = "";
+        document.getElementById("publish").value = "";
+      }
+
+      function deleteBook(index) {
+        if (confirm("Haqiqatan ham bu kitobni o'chirmoqchimisiz?")) {
+          Books.splice(index, 1);
+          BindBooks();
+        }
+      }
+
+      function editBook(index) {
+        const book = Books[index];
+        document.getElementById("title").value = book[0];
+        document.getElementById("price").value = book[1];
+        document.getElementById("author").value = book[2];
+        document.getElementById("publish").value = book[3];
+        
+        // Change button to update mode
+        const btn = document.querySelector(".group button");
+        btn.textContent = "Yangilash";
+        btn.onclick = function() {
+          Books[index] = [
+            document.getElementById("title").value,
+            parseInt(document.getElementById("price").value),
+            document.getElementById("author").value,
+            document.getElementById("publish").value
+          ];
+          BindBooks();
+          
+          // Reset form
+          document.getElementById("title").value = "";
+          document.getElementById("price").value = "";
+          document.getElementById("author").value = "";
+          document.getElementById("publish").value = "";
+          btn.textContent = "Kitob qo'shish";
+          btn.onclick = addBook;
+        };
+      }
+
+      BindBooks();
+    </script>
+  </body>
+</html>
